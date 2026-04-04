@@ -1,0 +1,69 @@
+name: Technical Correction
+description: Report a factual error, outdated IOC, incorrect timestamp, or technical inaccuracy in a post.
+title: "Correction: "
+labels: ["correction", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        All corrections are reviewed and credited in the post if incorporated. Thank you for helping keep the research accurate.
+        For general feedback or follow-up questions, use the **Research Feedback** template.
+
+  - type: input
+    id: post
+    attributes:
+      label: Post title or URL
+      placeholder: "e.g. TeamPCP Part II: Backdooring the AI Credentials Vault"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: correction_type
+    attributes:
+      label: Type of correction
+      options:
+        - Incorrect timestamp or date
+        - Wrong package version or hash
+        - Incorrect technique description
+        - Outdated or superseded IOC
+        - Wrong CVE / advisory reference
+        - Diagram error
+        - Typo / formatting issue
+        - Other factual error
+    validations:
+      required: true
+
+  - type: textarea
+    id: what_is_wrong
+    attributes:
+      label: What is incorrect
+      description: Quote the specific text or describe the section with the error.
+      placeholder: |
+        The post states "82 tags force-pushed" but according to [source], the actual count was...
+    validations:
+      required: true
+
+  - type: textarea
+    id: what_is_correct
+    attributes:
+      label: What the correct information is
+      description: Provide the accurate version with supporting evidence if available.
+    validations:
+      required: true
+
+  - type: textarea
+    id: sources
+    attributes:
+      label: Source(s)
+      description: Required for factual corrections. Link the primary source.
+      placeholder: "https://..."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Acknowledgment
+      options:
+        - label: I have a source for this correction, not just a recollection.
+          required: true

@@ -1,0 +1,56 @@
+name: Research Feedback
+description: Share a perspective, ask a follow-up question, or suggest additional context for an existing post.
+title: "Feedback: "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to respond to the research. This template is for general feedback, follow-up questions, or additional context you think is worth adding.
+        For factual or technical corrections, use the **Technical Correction** template instead.
+
+  - type: input
+    id: post
+    attributes:
+      label: Post title or URL
+      placeholder: "e.g. TeamPCP Part I: Twenty Days of Silent Access"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: feedback_type
+    attributes:
+      label: Type of feedback
+      options:
+        - Additional context or data point
+        - Follow-up question
+        - Methodology concern
+        - Suggested topic or follow-up post
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Your feedback
+      description: Be as specific as possible. If you have a conflicting source, link it.
+      placeholder: |
+        The post mentions X, but in my environment / based on source Y, the behavior is different because...
+    validations:
+      required: true
+
+  - type: textarea
+    id: sources
+    attributes:
+      label: Supporting sources (optional)
+      description: Links to CVEs, vendor advisories, research papers, or other references.
+      placeholder: "https://..."
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Acknowledgment
+      options:
+        - label: I'm not disclosing sensitive information about active incidents or unreported vulnerabilities in this issue.
+          required: true
